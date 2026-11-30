@@ -235,14 +235,14 @@ export async function listRacketsFromDb(filters: CatalogFilters = {}) {
         (!filters.skill || filters.skill === "all" || racket.skillLevel === filters.skill) &&
         (!filters.style || filters.style === "all" || racket.playStyle === filters.style) &&
         (!filters.hardness || filters.hardness === "all" || racket.hardness === filters.hardness) &&
-        (!filters.priceMax || racket.currentPrice <= filters.priceMax)
+        (!filters.priceMax || (racket.currentPrice > 0 && racket.currentPrice <= filters.priceMax))
       );
     });
 }
 
 export async function getCatalogStatsFromDb(): Promise<CatalogStats> {
   const rackets = await listRacketsFromDb();
-  const prices = rackets.map((racket) => racket.currentPrice);
+  const prices = rackets.map((racket) => racket.currentPrice).filter((price) => price > 0);
 
   return {
     brands: [...new Set(rackets.map((racket) => racket.brand))].sort(),

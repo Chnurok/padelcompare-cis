@@ -73,7 +73,7 @@ export function RacketDetailCompare({ current, candidates }: Props) {
             >
               <span className="detail-compare-model">{racket.brand} {racket.model}</span>
               <span className="detail-compare-meta">
-                {racket.shape} · {racket.playStyle} · €{racket.currentPrice}
+                {racket.shape} · {racket.playStyle} · {racket.currentPrice > 0 ? `€${racket.currentPrice}` : "цена уточняется"}
               </span>
               <strong>{locked ? "Base model" : selected ? "Added" : "Add to compare"}</strong>
             </button>

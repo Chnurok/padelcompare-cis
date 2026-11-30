@@ -58,7 +58,7 @@ function buildExplanation(racket: CatalogRacket, profile: QuizProfile) {
     `форма ${formatShape(racket.shape)}`,
     `баланс ${formatBalance(racket.balance)}`,
     `маневренность ${maneuverability}`,
-    racket.currentPrice <= 330 ? `цена EUR ${racket.currentPrice}` : `премиум-цена EUR ${racket.currentPrice}`
+    racket.currentPrice > 0 ? `цена €${racket.currentPrice}` : "цена уточняется"
   ];
 }
 
@@ -77,7 +77,7 @@ export function RacketFinder({ rackets, stats }: Props) {
   const cheaperAlternatives = useMemo(
     () =>
       recommendations
-        .filter((racket) => racket.currentPrice <= (best?.currentPrice ?? Number.MAX_SAFE_INTEGER))
+        .filter((racket) => racket.currentPrice > 0 && racket.currentPrice <= (best?.currentPrice ?? Number.MAX_SAFE_INTEGER))
         .slice(1, 3),
     [best?.currentPrice, recommendations]
   );
@@ -180,7 +180,7 @@ export function RacketFinder({ rackets, stats }: Props) {
           </div>
           <div className="proof-card">
             <span>Ценовой коридор</span>
-            <strong>EUR {stats.minPrice}-{stats.maxPrice}</strong>
+            <strong>{stats.maxPrice > 0 ? `€${stats.minPrice}–€${stats.maxPrice}` : "Цены уточняются"}</strong>
           </div>
           <div className="proof-card">
             <span>Главная цель</span>
@@ -250,7 +250,7 @@ export function RacketFinder({ rackets, stats }: Props) {
                 <div className="racket-detail-pills">
                   <span>{scoreLabel(getAverageScore(best))} общий балл</span>
                   <span>Баллы подбора {getQuizRecommendationScore(best, profile)}</span>
-                  <span>EUR {best.currentPrice}</span>
+                  <span>{best.currentPrice > 0 ? `€${best.currentPrice}` : "Цена уточняется"}</span>
                 </div>
                 <ul className="detail-list">
                   {buildExplanation(best, profile).map((item) => (
@@ -296,7 +296,7 @@ export function RacketFinder({ rackets, stats }: Props) {
               <ul className="detail-list">
                 {(cheaperAlternatives.length > 0 ? cheaperAlternatives : recommendations.slice(1, 3)).map((racket) => (
                   <li key={`budget-${racket.id}`}>
-                    <Link href={`/rackets/${racket.id}`}>{racket.fullName}</Link> · EUR {racket.currentPrice} · {scoreLabel(getAverageScore(racket))}
+                    <Link href={`/rackets/${racket.id}`}>{racket.fullName}</Link> · {racket.currentPrice > 0 ? `€${racket.currentPrice}` : "цена уточняется"} · {scoreLabel(getAverageScore(racket))}
                   </li>
                 ))}
               </ul>
@@ -322,7 +322,7 @@ export function RacketFinder({ rackets, stats }: Props) {
                 <div className="racket-pills">
                   <span>Подбор {getQuizRecommendationScore(racket, profile)}</span>
                   <span>{scoreLabel(getAverageScore(racket))}</span>
-                  <span>EUR {racket.currentPrice}</span>
+                  <span>{racket.currentPrice > 0 ? `€${racket.currentPrice}` : "цена уточняется"}</span>
                 </div>
                 <div className="racket-actions">
                   <Link href={`/rackets/${racket.id}`} className="button">

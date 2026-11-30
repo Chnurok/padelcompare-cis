@@ -60,6 +60,13 @@ export default async function DealsPage() {
         </div>
       </section>
 
+      {topDeals.length === 0 && (
+        <section className="card">
+          <h2>Проверенных скидок пока нет</h2>
+          <p>Пока можно сравнить характеристики ракеток в каталоге.</p>
+        </section>
+      )}
+
       <section className="investor-grid">
         {merchants.map((merchant) => (
           <article key={merchant.slug} className="investor-panel">

@@ -31,8 +31,9 @@ Buyer-facing padel racket decision product for Russian-speaking users.
 
 ## Current snapshot
 
-- 150 rackets in the catalog
+- 34 rackets in the bundled catalog, including 9 additions sourced from Babolat's official 2026 range
 - 9 brands normalized into Prisma
+- The seed contains no retailer offers. Import verified offers separately.
 - dedicated routes for `/finder`, `/similar`, `/compare`, `/deals`, `/brands`, `/brands/[slug]`, `/shops/[slug]`, `/collections/[slug]`, `/best-for/[slug]`, `/vs/[left]/[right]`
 - hub routes for `/collections`, `/best-for`, and `/brands`
 - collection routes for `beginner`, `control`, `power`, and `under-300`

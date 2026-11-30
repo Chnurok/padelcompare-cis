@@ -60,7 +60,7 @@ export default function BrandsScreen() {
               </Text>
             </View>
             <Text selectable style={{ color: colors.accent, fontWeight: "800" }}>
-              от {formatPrice(group.minPrice)}
+              {group.minPrice > 0 ? `от ${formatPrice(group.minPrice)}` : formatPrice(0)}
             </Text>
           </Pressable>
         </Link>

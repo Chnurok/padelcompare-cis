@@ -92,12 +92,13 @@ export default async function CollectionPage({ params }: PageProps) {
           </div>
           <div className="metric-card">
             <span>Ценовой коридор</span>
-            <strong>€{stats.minPrice} - €{stats.maxPrice}</strong>
+            <strong>{stats.maxPrice > 0 ? `€${stats.minPrice}–€${stats.maxPrice}` : "Цены уточняются"}</strong>
           </div>
         </div>
       </section>
 
       <section className="catalog-grid">
+        {items.length === 0 && <p>Пока в этой подборке нет подтверждённых моделей.</p>}
         {items.map((racket) => (
           <article key={racket.id} className="racket-card">
             <div className="racket-media">
@@ -119,7 +120,7 @@ export default async function CollectionPage({ params }: PageProps) {
               <span>{racket.weight} g</span>
             </div>
             <div className="racket-price">
-              <strong>€{racket.currentPrice}</strong>
+              <strong>{racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется"}</strong>
               <span>{racket.shopName}</span>
             </div>
             <div className="racket-actions">

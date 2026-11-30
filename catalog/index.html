@@ -190,7 +190,7 @@
 
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
       const label = (value) => ({ round: "круглая", tear: "капля", diamond: "алмаз", balanced: "баланс", control: "контроль", power: "мощность", intermediate: "средний", advanced: "продвинутый", low: "низкий", medium: "средний", high: "высокий" })[value] || value;
-      const imageUrl = (racket) => `${basePath}/public${racket.imageUrl.startsWith("/rackets/") ? racket.imageUrl : "/rackets/" + racket.imageUrl}`;
+      const imageUrl = (racket) => `${basePath}/public${racket.imageUrl}`;
 
       function renderCompare() {
         const items = rackets.filter((racket) => selected.has(racket.id));
@@ -221,12 +221,13 @@
         resultCount.textContent = `${visible.length} ${visible.length === 1 ? "модель" : "моделей"}`;
         if (!visible.length) { catalogNode.innerHTML = '<div class="empty">Ничего не найдено. Попробуйте изменить фильтры.</div>'; return; }
         catalogNode.innerHTML = visible.map((racket) => `<article class="card">
-          <div class="card-media"><img src="${escapeHtml(encodeURI(imageUrl(racket)))}" alt="${escapeHtml(racket.fullName)}" loading="lazy" /></div>
+          <div class="card-media">${racket.imageUrl ? `<img src="${escapeHtml(encodeURI(imageUrl(racket)))}" alt="${escapeHtml(racket.fullName)}" loading="lazy" />` : "Фото проверяется"}</div>
           <div class="card-body">
             <p class="card-brand">${escapeHtml(racket.brand)} · ${escapeHtml(racket.season)}</p>
             <h2>${escapeHtml(racket.model)}</h2>
             <div class="tags"><span class="tag">${escapeHtml(label(racket.shape))}</span><span class="tag">${escapeHtml(label(racket.playStyle))}</span><span class="tag">${escapeHtml(label(racket.skillLevel))}</span></div>
-            <dl class="specs"><div><dt>Вес</dt><dd>${escapeHtml(racket.weight)} г</dd></div><div><dt>Баланс</dt><dd>${escapeHtml(label(racket.balance))}</dd></div><div><dt>Жёсткость</dt><dd>${escapeHtml(label(racket.hardness))}</dd></div><div><dt>Sweet spot</dt><dd>${escapeHtml(label(racket.sweetSpot))}</dd></div></dl>
+            <dl class="specs"><div><dt>Вес</dt><dd>${escapeHtml(racket.weight)} г</dd></div><div><dt>Баланс</dt><dd>${escapeHtml(label(racket.balance))}</dd></div><div><dt>Жёсткость</dt><dd>${escapeHtml(label(racket.hardness))}</dd></div><div><dt>Sweet spot</dt><dd>${racket.sweetSpot === "unknown" ? "Нет данных" : escapeHtml(label(racket.sweetSpot))}</dd></div></dl>
+            ${racket.sourceUrl ? `<a href="${escapeHtml(racket.sourceUrl)}" target="_blank" rel="noopener noreferrer">Характеристики у производителя</a>` : ""}
             <button class="compare-button" type="button" data-compare="${escapeHtml(racket.id)}" aria-pressed="${selected.has(racket.id)}">${selected.has(racket.id) ? "В сравнении ✓" : "Добавить к сравнению"}</button>
           </div>
         </article>`).join("");

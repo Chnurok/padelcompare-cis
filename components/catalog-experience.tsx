@@ -169,10 +169,10 @@ export function CatalogExperience({
         (skill === "all" || racket.skillLevel === skill) &&
         (style === "all" || racket.playStyle === style) &&
         (hardness === "all" || racket.hardness === hardness) &&
-        racket.currentPrice <= priceMax
+        (priceMax === stats.maxPrice || (racket.currentPrice > 0 && racket.currentPrice <= priceMax))
       );
     });
-  }, [brand, hardness, priceMax, rackets, search, shape, skill, style]);
+  }, [brand, hardness, priceMax, rackets, search, shape, skill, stats.maxPrice, style]);
 
   const compareRackets = useMemo(
     () => rackets.filter((racket) => compareIds.includes(racket.id)),
@@ -323,7 +323,7 @@ export function CatalogExperience({
           <p className="eyebrow">Новое приложение для Android</p>
           <h2>PadelCompare теперь можно взять на корт.</h2>
           <p>
-            150 ракеток, подбор, сравнение и сохранённые модели работают в нативном приложении даже без сети.
+            Каталог ракеток, подбор, сравнение и сохранённые модели работают в нативном приложении даже без сети.
             Первый релиз готовится для Google Play.
           </p>
           <div className="hero-actions">
@@ -334,7 +334,7 @@ export function CatalogExperience({
         <div className="mobile-home-promo__device" aria-hidden="true">
           <span>PadelCompare</span>
           <strong>Подбор без догадок</strong>
-          <div><b>150</b> моделей · <b>9</b> брендов</div>
+          <div><b>{stats.total}</b> моделей · <b>{stats.brands.length}</b> брендов</div>
         </div>
       </section>
 
@@ -461,7 +461,7 @@ export function CatalogExperience({
 
                 return (
                   <li key={`quiz-${racket.id}`}>
-                    <Link href={`/rackets/${racket.id}`}>{racket.fullName}</Link> · {scoreLabel(score)} {score} · EUR {racket.currentPrice}
+                    <Link href={`/rackets/${racket.id}`}>{racket.fullName}</Link> · {scoreLabel(score)} {score} · {racket.currentPrice > 0 ? `€${racket.currentPrice}` : "цена уточняется"}
                     <br />
                     {getQuizRecommendationReason(racket, quiz)}
                   </li>
@@ -508,7 +508,7 @@ export function CatalogExperience({
             <ul className="detail-list">
               {latestRackets.map((racket) => (
                 <li key={`latest-${racket.id}`}>
-                  <Link href={`/rackets/${racket.id}`}>{racket.fullName}</Link> · {racket.shape} · EUR {racket.currentPrice}
+                  <Link href={`/rackets/${racket.id}`}>{racket.fullName}</Link> · {racket.shape} · {racket.currentPrice > 0 ? `€${racket.currentPrice}` : "цена уточняется"}
                 </li>
               ))}
             </ul>
@@ -641,7 +641,7 @@ export function CatalogExperience({
             </select>
           </label>
 
-          <label className="field">
+          {stats.maxPrice > 0 && <label className="field">
             <span>Бюджет до EUR {priceMax}</span>
             <input
               type="range"
@@ -651,7 +651,7 @@ export function CatalogExperience({
               value={priceMax}
               onChange={(event) => setPriceMax(Number(event.target.value))}
             />
-          </label>
+          </label>}
 
           <div className="panel-note">
             <strong>{filtered.length}</strong>
@@ -762,7 +762,7 @@ export function CatalogExperience({
                       <span>{racket.weight} g</span>
                     </div>
                     <div className="racket-price">
-                      <strong>EUR {racket.currentPrice}</strong>
+                      <strong>{racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется"}</strong>
                       <span>
                         {racket.shopName}
                         {racket.offers.length > 1 ? ` · ${racket.offers.length} offers` : ""}

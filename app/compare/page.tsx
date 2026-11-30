@@ -72,11 +72,11 @@ function getLeaderByMetric(rackets: CatalogRacket[], key: RatingKey) {
 }
 
 function getCheapestRacket(rackets: CatalogRacket[]) {
-  return [...rackets].sort((left, right) => left.currentPrice - right.currentPrice)[0];
+  return rackets.filter((racket) => racket.currentPrice > 0).sort((left, right) => left.currentPrice - right.currentPrice)[0];
 }
 
 function getBestValueRacket(rackets: CatalogRacket[]) {
-  return [...rackets].sort((left, right) => getValueScore(right) - getValueScore(left))[0];
+  return rackets.filter((racket) => racket.currentPrice > 0).sort((left, right) => getValueScore(right) - getValueScore(left))[0];
 }
 
 function getMostForgivingRacket(rackets: CatalogRacket[]) {
@@ -101,11 +101,11 @@ function buildDecisionAngles(rackets: CatalogRacket[]): DecisionAngle[] {
       winner: comfortLeader.fullName,
       note: `${getMetricScore(comfortLeader, "comfort")} по комфорту · ${getTradeoffNote(comfortLeader)}`
     },
-    {
+    ...(valueLeader ? [{
       title: "Лучшее соотношение цены и качества",
       winner: valueLeader.fullName,
       note: `Индекс ценности ${getValueScore(valueLeader)} · EUR ${valueLeader.currentPrice}`
-    }
+    }] : [])
   ];
 }
 
@@ -135,11 +135,11 @@ function buildInsights(rackets: CatalogRacket[]): InsightCard[] {
       value: powerLeader.fullName,
       note: `${scoreLabel(getMetricScore(powerLeader, "power"))} атакующий профиль`
     },
-    {
+    ...(valueLeader ? [{
       title: "Лучший по цене",
       value: valueLeader.fullName,
       note: `От €${valueLeader.currentPrice} · ${valueLeader.shopName}`
-    }
+    }] : [])
   ];
 }
 
@@ -272,9 +272,9 @@ export default async function ComparePage({ searchParams }: PageProps) {
                     </div>
                     <div className="compare-card-footer">
                       <div className="compare-price-tag">
-                        <strong>€{racket.currentPrice}</strong>
+                        <strong>{racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется"}</strong>
                         <span>
-                          {racket.shopName}
+                          {racket.offers.length > 0 ? racket.shopName : ""}
                           {racket.offers.length > 1 ? ` · ${racket.offers.length} офферов` : ""}
                         </span>
                       </div>
@@ -282,7 +282,7 @@ export default async function ComparePage({ searchParams }: PageProps) {
                         <Link href={`/rackets/${racket.id}`} className="button">
                           Детали
                         </Link>
-                        <TrackedOutboundLink
+                        {racket.offers.length > 0 && <TrackedOutboundLink
                           href={racket.shopUrl}
                           target="_blank"
                           rel="noreferrer"
@@ -296,7 +296,7 @@ export default async function ComparePage({ searchParams }: PageProps) {
                           stage="offer"
                         >
                           Смотреть предложение
-                        </TrackedOutboundLink>
+                        </TrackedOutboundLink>}
                       </div>
                     </div>
                     {racket.offers.some((offer) => offer.isAffiliate) ? <AffiliateDisclosure compact /> : null}
@@ -369,7 +369,7 @@ export default async function ComparePage({ searchParams }: PageProps) {
                   {FIELDS.map(([label, field]) => {
                     const values = rackets.map((racket) =>
                       field === "currentPrice"
-                        ? `€${racket.currentPrice}`
+                        ? (racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется")
                         : String(racket[field as keyof typeof racket] ?? "")
                     );
                     const hasDifference = new Set(values).size > 1;

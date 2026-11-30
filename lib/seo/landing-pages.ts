@@ -150,5 +150,9 @@ export function getSeoCategoryRecommendations(rackets: CatalogRacket[], slug: st
   const preset = RECOMMENDATION_PRESETS.find((item) => item.slug === page.presetSlug);
   if (!preset) return [];
 
-  return getPresetRecommendations(rackets, preset, limit);
+  const candidates = page.slug === "best-padel-rackets-under-300"
+    ? rackets.filter((racket) => racket.currentPrice > 0 && racket.currentPrice <= 300)
+    : rackets;
+
+  return getPresetRecommendations(candidates, preset, limit);
 }

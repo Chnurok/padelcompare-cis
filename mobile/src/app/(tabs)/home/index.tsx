@@ -75,7 +75,7 @@ export default function HomeScreen() {
             Сравнивай по игре, а не по рекламе
           </Text>
           <Text selectable style={{ color: "#d9c8bb", fontSize: 15, lineHeight: 22 }}>
-            150 моделей, понятные метрики, реальные предложения и персональный подбор.
+            Каталог ракеток, сравнение характеристик и персональный подбор.
           </Text>
         </View>
 

@@ -8,7 +8,7 @@ import { MobileAppWaitlist } from "@/components/mobile-app-waitlist";
 export const metadata: Metadata = {
   title: "Приложение для Android",
   description:
-    "PadelCompare для Android: каталог 150 ракеток, умный подбор, сравнение и сохранённый shortlist даже без интернета.",
+    "PadelCompare для Android: каталог 34 ракеток, умный подбор, сравнение и сохранённый shortlist даже без интернета.",
   openGraph: {
     title: "PadelCompare для Android",
     description: "Выбрать, сравнить и сохранить padel-ракетку — в одном приложении."
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const FEATURES = [
   {
     number: "01",
-    title: "150 моделей офлайн",
+    title: "Каталог офлайн",
     text: "Каталог и ключевые характеристики доступны сразу после установки — даже без сети."
   },
   {
@@ -49,7 +49,7 @@ export default function MobileAppPage() {
           <div className="release-pill"><span /> Первый релиз — Google Play</div>
           <h1>Твоя следующая ракетка уже в кармане.</h1>
           <p className="hero-text">
-            Подбор, сравнение, реальные предложения и сохранённый shortlist — в нативном приложении,
+            Подбор, сравнение, сохранённый shortlist — в нативном приложении,
             которое работает даже без интернета.
           </p>
           <div className="hero-actions">
@@ -57,7 +57,7 @@ export default function MobileAppPage() {
             <Link href="/finder" className="button">Попробовать подбор на сайте</Link>
           </div>
           <div className="mobile-proofline" aria-label="Главные возможности">
-            <span><strong>150</strong> ракеток</span>
+            <span><strong>34</strong> ракеток</span>
             <span><strong>9</strong> брендов</span>
             <span><strong>0</strong> регистраций</span>
           </div>

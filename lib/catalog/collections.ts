@@ -38,7 +38,7 @@ export const COLLECTIONS: CollectionDefinition[] = [
     title: "Лучшие до 300 евро",
     description: "Подборка ракеток, которые уже дают сильный уровень продукта без premium price tag.",
     intro: "Полезно для price-sensitive покупателя: отобраны модели, которые укладываются в €300 и ниже.",
-    criteria: (racket) => racket.currentPrice <= 300
+    criteria: (racket) => racket.currentPrice > 0 && racket.currentPrice <= 300
   }
 ];
 

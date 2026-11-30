@@ -229,7 +229,7 @@ export function getCompareEdgeHighlights(racket: CatalogRacket, peers: CatalogRa
     .slice(0, 2)
     .map((item) => `${item.label} ${item.score} (+${item.delta} к среднему в сравнении)`);
 
-  if (racket.currentPrice === Math.min(...peers.map((item) => item.currentPrice))) {
+  if (racket.currentPrice > 0 && racket.currentPrice === Math.min(...peers.map((item) => item.currentPrice).filter((price) => price > 0))) {
     edges.push(`Лучшая цена в подборке · EUR ${racket.currentPrice}`);
   }
 
@@ -238,6 +238,7 @@ export function getCompareEdgeHighlights(racket: CatalogRacket, peers: CatalogRa
 
 function getPricePenalty(racket: CatalogRacket, maxPrice?: number) {
   if (!maxPrice) return 0;
+  if (racket.currentPrice <= 0) return 0;
   if (racket.currentPrice <= maxPrice) return 4;
 
   return -Math.min(10, Math.round((racket.currentPrice - maxPrice) / 18));
@@ -300,11 +301,11 @@ export function getQuizRecommendationScore(racket: CatalogRacket, profile: QuizP
       0.06;
   }
 
-  if (profile.budget === "under_280") {
+  if (profile.budget === "under_280" && racket.currentPrice > 0) {
     score += racket.currentPrice <= 280 ? 8 : -Math.min(12, Math.round((racket.currentPrice - 280) / 12));
   }
 
-  if (profile.budget === "under_330") {
+  if (profile.budget === "under_330" && racket.currentPrice > 0) {
     score += racket.currentPrice <= 330 ? 5 : -Math.min(8, Math.round((racket.currentPrice - 330) / 15));
   }
 
@@ -360,11 +361,11 @@ export function getQuizRecommendationReason(racket: CatalogRacket, profile: Quiz
     );
   }
 
-  if (profile.budget === "under_280" && racket.currentPrice <= 280) {
+  if (profile.budget === "under_280" && racket.currentPrice > 0 && racket.currentPrice <= 280) {
     reasons.push("внутри бюджета");
   }
 
-  if (profile.budget === "under_330" && racket.currentPrice <= 330) {
+  if (profile.budget === "under_330" && racket.currentPrice > 0 && racket.currentPrice <= 330) {
     reasons.push("выгодная цена");
   }
 

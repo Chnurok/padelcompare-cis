@@ -101,7 +101,7 @@ export default async function SimilarPage({ searchParams }: PageProps) {
               </div>
               <div className="metric-card">
                 <span>Цена</span>
-                <strong>€{base.currentPrice}</strong>
+                <strong>{base.currentPrice > 0 ? `€${base.currentPrice}` : "Цена уточняется"}</strong>
               </div>
             </div>
           </section>
@@ -123,7 +123,7 @@ export default async function SimilarPage({ searchParams }: PageProps) {
                 </p>
                 <p className="racket-copy">{racket.whoItFits}</p>
                 <div className="racket-price">
-                  <strong>€{racket.currentPrice}</strong>
+                  <strong>{racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется"}</strong>
                   <span>{racket.shopName}</span>
                 </div>
                 <div className="racket-actions">

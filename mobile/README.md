@@ -5,7 +5,7 @@ Native Expo/React Native client prepared for Android/Google Play first, with iOS
 ## Included in v1
 
 - native Home, Catalog, Finder, and Saved tabs
-- offline release snapshot: 150 rackets, 9 brands, and store offers
+- offline release snapshot: 34 rackets and 9 brands
 - catalog search plus brand and shape filters
 - explainable finder based on budget, priority, skill level, and feel
 - persistent shortlist stored locally on the device

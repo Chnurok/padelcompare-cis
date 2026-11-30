@@ -26,7 +26,26 @@ import wilsonBladeProV3Jpg from "../../assets/rackets/wilson-blade-pro-v3.jpg";
 import wilsonBladeProV3Webp from "../../assets/rackets/wilson-blade-pro-v3.webp";
 import wilsonDefyProV125 from "../../assets/rackets/wilson-defy-pro-v1-25.webp";
 
+import babolat150176 from "../../assets/rackets/babolat-150176.webp";
+import babolat150179 from "../../assets/rackets/babolat-150179.webp";
+import babolat150180 from "../../assets/rackets/babolat-150180.webp";
+import babolat150177 from "../../assets/rackets/babolat-150177.webp";
+import babolat150185 from "../../assets/rackets/babolat-150185.webp";
+import babolat150175 from "../../assets/rackets/babolat-150175.webp";
+import babolat150184 from "../../assets/rackets/babolat-150184.webp";
+import babolat150181 from "../../assets/rackets/babolat-150181.webp";
+import babolat150183 from "../../assets/rackets/babolat-150183.webp";
+
 const images: Record<string, number> = {
+  "babolat-150176.webp": babolat150176,
+  "babolat-150179.webp": babolat150179,
+  "babolat-150180.webp": babolat150180,
+  "babolat-150177.webp": babolat150177,
+  "babolat-150185.webp": babolat150185,
+  "babolat-150175.webp": babolat150175,
+  "babolat-150184.webp": babolat150184,
+  "babolat-150181.webp": babolat150181,
+  "babolat-150183.webp": babolat150183,
   "adidas-cross-it-light-25.webp": adidasCrossItLight25,
   "adidas-cross-it-light-26-marta.webp": adidasCrossItLight26Marta,
   "adidas-metalbone-ctrl-25.webp": adidasMetalboneCtrl25,

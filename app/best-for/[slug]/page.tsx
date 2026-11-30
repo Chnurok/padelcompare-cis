@@ -112,6 +112,7 @@ export default async function BestForPage({ params }: PageProps) {
       />
 
       <section className="catalog-grid">
+        {items.length === 0 && <p>Пока в этой подборке нет подтверждённых моделей.</p>}
         {items.map((racket) => {
           const totalScore = getAverageScore(racket);
           const compareMate = items.find((item) => item.id !== racket.id);
@@ -134,7 +135,7 @@ export default async function BestForPage({ params }: PageProps) {
                 <span>{racket.playStyle}</span>
               </div>
               <div className="racket-price">
-                <strong>€{racket.currentPrice}</strong>
+                <strong>{racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется"}</strong>
                 <span>{racket.shopName}</span>
               </div>
               <div className="racket-actions">

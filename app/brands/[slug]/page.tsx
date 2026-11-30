@@ -81,7 +81,7 @@ export default async function BrandPage({ params }: PageProps) {
           </div>
           <div className="metric-card">
             <span>Price range</span>
-            <strong>€{brand.minPrice} - €{brand.maxPrice}</strong>
+            <strong>{brand.maxPrice > 0 ? `€${brand.minPrice}–€${brand.maxPrice}` : "Цены уточняются"}</strong>
           </div>
         </div>
       </section>
@@ -103,7 +103,7 @@ export default async function BrandPage({ params }: PageProps) {
             </p>
             <p className="racket-copy">{racket.verdict}</p>
             <div className="racket-price">
-              <strong>€{racket.currentPrice}</strong>
+              <strong>{racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется"}</strong>
               <span>{racket.shopName}</span>
             </div>
             <div className="racket-actions">

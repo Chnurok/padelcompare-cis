@@ -37,6 +37,7 @@ export function labelFor(
 }
 
 export function formatPrice(value: number, currency = "EUR") {
+  if (value <= 0) return "Цена уточняется";
   return new Intl.NumberFormat("ru-RU", {
     style: "currency",
     currency,
@@ -143,8 +144,10 @@ export function finderScore(racket: CatalogRacket, profile: FinderProfile) {
       : profile.budget === "under_330"
         ? 330
         : Number.POSITIVE_INFINITY;
-  if (racket.currentPrice <= ceiling) score += 7;
-  else score -= Math.min(14, Math.round((racket.currentPrice - ceiling) / 12));
+  if (racket.currentPrice > 0) {
+    if (racket.currentPrice <= ceiling) score += 7;
+    else score -= Math.min(14, Math.round((racket.currentPrice - ceiling) / 12));
+  }
   if (profile.budget === "premium" && racket.currentPrice >= 300) score += 4;
 
   return Math.round(score);
@@ -175,8 +178,8 @@ export function explainFit(racket: CatalogRacket, profile: FinderProfile) {
     reasons.push("совпадает стиль");
   }
   if (
-    (profile.budget === "under_280" && racket.currentPrice <= 280) ||
-    (profile.budget === "under_330" && racket.currentPrice <= 330)
+    (profile.budget === "under_280" && racket.currentPrice > 0 && racket.currentPrice <= 280) ||
+    (profile.budget === "under_330" && racket.currentPrice > 0 && racket.currentPrice <= 330)
   ) {
     reasons.push("внутри бюджета");
   }

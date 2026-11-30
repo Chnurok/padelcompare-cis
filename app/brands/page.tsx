@@ -50,7 +50,7 @@ export default async function BrandsIndexPage() {
                 <Link href={`/brands/${brand.slug}`}>{brand.name}</Link>
               </h3>
               <span>
-                {brand.count} моделей · последний сезон {brand.latestSeason} · EUR {brand.minPrice}-{brand.maxPrice}
+                {brand.count} моделей · последний сезон {brand.latestSeason} · {brand.maxPrice > 0 ? `€${brand.minPrice}–€${brand.maxPrice}` : "цены уточняются"}
               </span>
             </div>
             <div className="detail-related-actions">

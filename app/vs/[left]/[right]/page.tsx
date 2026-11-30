@@ -104,7 +104,7 @@ export default async function VsPage({ params }: PageProps) {
               ))}
             </ul>
             <div className="compare-price-tag">
-              <strong>€{racket.currentPrice}</strong>
+              <strong>{racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется"}</strong>
               <span>{racket.shopName}</span>
             </div>
           </article>

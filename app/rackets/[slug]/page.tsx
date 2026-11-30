@@ -113,7 +113,7 @@ export default async function RacketDetailPage({ params }: PageProps) {
           </div>
 
           <div className="racket-detail-actions">
-            <TrackedOutboundLink
+            {racket.offers.length > 0 && <TrackedOutboundLink
               href={racket.shopUrl}
               target="_blank"
               rel="noreferrer"
@@ -128,7 +128,7 @@ export default async function RacketDetailPage({ params }: PageProps) {
               stage="offer"
             >
               Смотреть оффер за €{racket.currentPrice}
-            </TrackedOutboundLink>
+            </TrackedOutboundLink>}
             {starterCompareHref ? (
               <Link href={starterCompareHref} className="button">
                 Сравнить с {relatedRackets[0].brand}
@@ -186,7 +186,11 @@ export default async function RacketDetailPage({ params }: PageProps) {
           <p className="eyebrow">Источник данных</p>
           <h2>Откуда эти данные</h2>
           <p>
-            Источник: {racket.sourceLabel ?? "неизвестен"}
+            {racket.sourceLabel?.startsWith("https://") ? (
+              <a href={racket.sourceLabel} target="_blank" rel="noreferrer">Характеристики у производителя</a>
+            ) : (
+              <>Источник: {racket.sourceLabel ?? "неизвестен"}</>
+            )}
             {racket.importedAt ? ` · импорт ${racket.importedAt.slice(0, 10)}` : ""}
           </p>
         </article>
@@ -195,7 +199,7 @@ export default async function RacketDetailPage({ params }: PageProps) {
       <section className="card detail-list-card">
         <p className="eyebrow">Предложения</p>
         <h2>Где покупать</h2>
-        <AffiliateDisclosure compact />
+        {racket.offers.length > 0 ? <AffiliateDisclosure compact /> : <p>Проверенных предложений пока нет.</p>}
         <ul className="detail-list">
           {racket.offers.map((offer) => (
             <li key={`${offer.merchant}-${offer.url}`}>
@@ -301,7 +305,7 @@ export default async function RacketDetailPage({ params }: PageProps) {
                   <Link href={`/rackets/${item.id}`}>{item.model}</Link>
                 </h3>
                 <span>
-                  {item.shape} · {item.playStyle} · €{item.currentPrice} · match {getSimilarityScore(racket, item)}
+                  {item.shape} · {item.playStyle} · {item.currentPrice > 0 ? `€${item.currentPrice}` : "цена уточняется"} · match {getSimilarityScore(racket, item)}
                 </span>
               </div>
               <div className="detail-related-actions">
