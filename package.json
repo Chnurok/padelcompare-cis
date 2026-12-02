@@ -14,6 +14,7 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "mobile:catalog": "node scripts/export-mobile-catalog.mjs",
+    "offers:feed": "tsx scripts/import-offer-feed.ts",
     "mobile:install": "npm --prefix mobile install",
     "mobile:lint": "npm --prefix mobile run lint",
     "mobile:typecheck": "npm --prefix mobile run typecheck",

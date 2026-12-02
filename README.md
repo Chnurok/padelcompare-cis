@@ -31,13 +31,55 @@ Buyer-facing padel racket decision product for Russian-speaking users.
 
 ## Current snapshot
 
-- 34 rackets in the bundled catalog, including 9 additions sourced from Babolat's official 2026 range
+- 51 rackets in the bundled catalog, including 9 sourced from Babolat's official 2026 range and 17 from NOX's 2027 collection
 - 9 brands normalized into Prisma
 - The seed contains no retailer offers. Import verified offers separately.
 - dedicated routes for `/finder`, `/similar`, `/compare`, `/deals`, `/brands`, `/brands/[slug]`, `/shops/[slug]`, `/collections/[slug]`, `/best-for/[slug]`, `/vs/[left]/[right]`
 - hub routes for `/collections`, `/best-for`, and `/brands`
 - collection routes for `beginner`, `control`, `power`, and `under-300`
 - Prisma-backed event collection for compare opens, offer clicks, and lead submits
+
+## Refresh offers from a retailer feed
+
+Normalize an authorized retailer feed into one JSON file per store. Match the retailer SKU
+to the exact PadelCompare `id` in `mobile/src/data/catalog.json` before importing. Use the
+feed's actual observation timestamp, product URL, EUR price and availability. The structure below
+is illustrative. Replace the example values with verified retailer data.
+
+```json
+{
+  "merchant": "Example Store",
+  "checkedAt": "2026-12-02T08:00:00Z",
+  "offers": [
+    {
+      "racketId": "nox-pagenius1827",
+      "url": "https://example.com/products/genius-18k-2027",
+      "currency": "EUR",
+      "price": 389.99,
+      "availability": "in_stock"
+    }
+  ]
+}
+```
+
+Set `DATABASE_URL` explicitly to the destination database. Start with a staging copy.
+
+```bash
+npm run offers:feed -- /path/to/offers.json
+npm run offers:feed -- /path/to/offers.json --apply
+```
+
+The first command previews counts without writing. Applying the file updates only the named
+store and the racket IDs in the batch. A repeated or older observation is skipped. Unknown IDs,
+duplicate rows, unsupported currencies, and feeds over 48 hours old fail validation. Import at
+most 500 rows per batch. Use `limited`, `preorder`, or `out_of_stock` when reported by the
+retailer. Send explicit `out_of_stock` rows to withdraw offers. A missing row leaves the current
+offer in place. Include `previousPrice` only when the merchant actually reports it.
+
+For a daily run, point the import command at the retailer's latest normalized file and monitor
+the exit code and the created, updated, and skipped counts. The last successful check is
+recorded with the offer. Rebuild and redeploy the Next.js site after updating the production
+database so pre-rendered pages reflect the new prices. GitHub Pages serves the static specs catalog.
 
 ## Native Android and iOS app
 

@@ -7,6 +7,7 @@ import { AnalyticsPageView } from "@/components/analytics-page-view";
 import { TrackedOutboundLink } from "@/components/tracked-outbound-link";
 import { getCompareSetFromDb } from "@/lib/catalog/catalog-db";
 import type { CatalogRacket } from "@/lib/catalog/catalog-db";
+import { formatBalance, formatHardness } from "@/lib/catalog/format";
 import { getRacketImageAlt } from "@/lib/catalog/racket-media";
 import {
   getAverageScore,
@@ -370,7 +371,11 @@ export default async function ComparePage({ searchParams }: PageProps) {
                     const values = rackets.map((racket) =>
                       field === "currentPrice"
                         ? (racket.currentPrice > 0 ? `€${racket.currentPrice}` : "Цена уточняется")
-                        : String(racket[field as keyof typeof racket] ?? "")
+                        : field === "balance"
+                          ? formatBalance(racket.balance)
+                          : field === "hardness"
+                            ? formatHardness(racket.hardness)
+                            : String(racket[field as keyof typeof racket] ?? "")
                     );
                     const hasDifference = new Set(values).size > 1;
 

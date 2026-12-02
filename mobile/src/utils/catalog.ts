@@ -20,12 +20,15 @@ export const labels = {
   hardness: {
     soft: "Мягкая",
     medium: "Средняя",
+    "medium-hard": "Средне-жёсткая",
     hard: "Жёсткая"
   },
   balance: {
     low: "Низкий",
     medium: "Средний",
-    high: "Высокий"
+    high: "Высокий",
+    adjustable: "Регулируемый",
+    unknown: "Нет данных"
   }
 } as const;
 

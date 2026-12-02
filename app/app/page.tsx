@@ -4,11 +4,12 @@ import Link from "next/link";
 
 import { AnalyticsPageView } from "@/components/analytics-page-view";
 import { MobileAppWaitlist } from "@/components/mobile-app-waitlist";
+import snapshot from "@/mobile/src/data/catalog.json";
 
 export const metadata: Metadata = {
   title: "Приложение для Android",
   description:
-    "PadelCompare для Android: каталог 34 ракеток, умный подбор, сравнение и сохранённый shortlist даже без интернета.",
+    "PadelCompare для Android: каталог ракеток, подбор, сравнение и избранное даже без интернета.",
   openGraph: {
     title: "PadelCompare для Android",
     description: "Выбрать, сравнить и сохранить padel-ракетку — в одном приложении."
@@ -57,8 +58,8 @@ export default function MobileAppPage() {
             <Link href="/finder" className="button">Попробовать подбор на сайте</Link>
           </div>
           <div className="mobile-proofline" aria-label="Главные возможности">
-            <span><strong>34</strong> ракеток</span>
-            <span><strong>9</strong> брендов</span>
+            <span><strong>{snapshot.length}</strong> моделей в каталоге</span>
+            <span><strong>{new Set(snapshot.map((racket) => racket.brand)).size}</strong> брендов</span>
             <span><strong>0</strong> регистраций</span>
           </div>
         </div>

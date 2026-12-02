@@ -36,7 +36,42 @@ import babolat150184 from "../../assets/rackets/babolat-150184.webp";
 import babolat150181 from "../../assets/rackets/babolat-150181.webp";
 import babolat150183 from "../../assets/rackets/babolat-150183.webp";
 
+import noxPAGENIUS1827 from "../../assets/rackets/nox-pagenius1827.webp";
+import noxPAGENIUSAT1827 from "../../assets/rackets/nox-pageniusat1827.webp";
+import noxPAGENIUS1227 from "../../assets/rackets/nox-pagenius1227.webp";
+import noxPAGENIUSAT1227 from "../../assets/rackets/nox-pageniusat1227.webp";
+import noxPAGENIUS12LI27 from "../../assets/rackets/nox-pagenius12li27.webp";
+import noxPAVENTUSH1227 from "../../assets/rackets/nox-paventush1227.webp";
+import noxPAVENTUSA1227 from "../../assets/rackets/nox-paventusa1227.webp";
+import noxPAVENTUS327 from "../../assets/rackets/nox-paventus327.webp";
+import noxPAVENTUS1227 from "../../assets/rackets/nox-paventus1227.webp";
+import noxPVENTUS12HL27 from "../../assets/rackets/nox-pventus12hl27.webp";
+import noxPAPCHARD27 from "../../assets/rackets/nox-papchard27.webp";
+import noxPAPCSOFT27 from "../../assets/rackets/nox-papcsoft27.webp";
+import noxPAPCUPCOP27 from "../../assets/rackets/nox-papcupcop27.webp";
+import noxPAPCUPRO27 from "../../assets/rackets/nox-papcupro27.webp";
+import noxPAPCUPLI27 from "../../assets/rackets/nox-papcupli27.webp";
+import noxPAQUHAD27 from "../../assets/rackets/nox-paquhad27.webp";
+import noxPAQUSAD27 from "../../assets/rackets/nox-paqusad27.webp";
+
 const images: Record<string, number> = {
+  "nox-pagenius1827.webp": noxPAGENIUS1827,
+  "nox-pageniusat1827.webp": noxPAGENIUSAT1827,
+  "nox-pagenius1227.webp": noxPAGENIUS1227,
+  "nox-pageniusat1227.webp": noxPAGENIUSAT1227,
+  "nox-pagenius12li27.webp": noxPAGENIUS12LI27,
+  "nox-paventush1227.webp": noxPAVENTUSH1227,
+  "nox-paventusa1227.webp": noxPAVENTUSA1227,
+  "nox-paventus327.webp": noxPAVENTUS327,
+  "nox-paventus1227.webp": noxPAVENTUS1227,
+  "nox-pventus12hl27.webp": noxPVENTUS12HL27,
+  "nox-papchard27.webp": noxPAPCHARD27,
+  "nox-papcsoft27.webp": noxPAPCSOFT27,
+  "nox-papcupcop27.webp": noxPAPCUPCOP27,
+  "nox-papcupro27.webp": noxPAPCUPRO27,
+  "nox-papcupli27.webp": noxPAPCUPLI27,
+  "nox-paquhad27.webp": noxPAQUHAD27,
+  "nox-paqusad27.webp": noxPAQUSAD27,
   "babolat-150176.webp": babolat150176,
   "babolat-150179.webp": babolat150179,
   "babolat-150180.webp": babolat150180,

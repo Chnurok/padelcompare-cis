@@ -22,6 +22,7 @@ try {
       pros: { orderBy: { position: "asc" } },
       cons: { orderBy: { position: "asc" } },
       offers: {
+        where: { availability: { not: "out_of_stock" } },
         include: {
           merchant: true,
           priceHistory: {

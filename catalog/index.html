@@ -189,7 +189,7 @@
       let rackets = [];
 
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[char]);
-      const label = (value) => ({ round: "круглая", tear: "капля", diamond: "алмаз", balanced: "баланс", control: "контроль", power: "мощность", intermediate: "средний", advanced: "продвинутый", low: "низкий", medium: "средний", high: "высокий" })[value] || value;
+      const label = (value) => ({ round: "круглая", tear: "капля", diamond: "алмаз", balanced: "баланс", control: "контроль", power: "мощность", intermediate: "средний", advanced: "продвинутый", low: "низкий", medium: "средний", high: "высокий", hard: "жёсткая", soft: "мягкая", "medium-hard": "средне-жёсткая", adjustable: "регулируемый", unknown: "нет данных", large: "большая" })[value] || value;
       const imageUrl = (racket) => `${basePath}/public${racket.imageUrl}`;
 
       function renderCompare() {
@@ -218,7 +218,8 @@
 
       function renderCatalog() {
         const visible = filteredRackets();
-        resultCount.textContent = `${visible.length} ${visible.length === 1 ? "модель" : "моделей"}`;
+        const modelNoun = { one: "модель", few: "модели", many: "моделей" };
+        resultCount.textContent = `${visible.length} ${modelNoun[new Intl.PluralRules("ru").select(visible.length)]}`;
         if (!visible.length) { catalogNode.innerHTML = '<div class="empty">Ничего не найдено. Попробуйте изменить фильтры.</div>'; return; }
         catalogNode.innerHTML = visible.map((racket) => `<article class="card">
           <div class="card-media">${racket.imageUrl ? `<img src="${escapeHtml(encodeURI(imageUrl(racket)))}" alt="${escapeHtml(racket.fullName)}" loading="lazy" />` : "Фото проверяется"}</div>

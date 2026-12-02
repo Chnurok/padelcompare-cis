@@ -34,6 +34,7 @@ export function formatHardness(value: string) {
     {
       soft: "мягкая",
       medium: "средняя",
+      "medium-hard": "средне-жёсткая",
       hard: "жесткая"
     }[value] ?? value
   );
@@ -44,7 +45,9 @@ export function formatBalance(value: string) {
     {
       low: "низкий",
       medium: "средний",
-      high: "высокий"
+      high: "высокий",
+      adjustable: "регулируемый",
+      unknown: "нет данных"
     }[value] ?? value
   );
 }
@@ -53,7 +56,8 @@ export function formatSweetSpot(value: string) {
   return (
     {
       medium: "средняя",
-      large: "большая"
+      large: "большая",
+      unknown: "нет данных"
     }[value] ?? value
   );
 }

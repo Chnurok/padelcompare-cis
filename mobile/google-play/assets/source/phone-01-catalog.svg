@@ -3,7 +3,7 @@
   <rect width="1080" height="1920" fill="url(#bg)"/>
   <circle cx="930" cy="220" r="330" fill="#e98b4d" opacity=".22"/>
   <text x="72" y="130" fill="#e89155" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="5">PADELCOMPARE</text>
-  <text x="72" y="245" fill="#fffaf4" font-family="Arial,sans-serif" font-size="72" font-weight="800">34 ракетки.</text>
+  <text x="72" y="245" fill="#fffaf4" font-family="Arial,sans-serif" font-size="72" font-weight="800">51 модель.</text>
   <text x="72" y="330" fill="#fffaf4" font-family="Arial,sans-serif" font-size="72" font-weight="800">Всегда с тобой.</text>
   <text x="74" y="397" fill="#e9d8cb" font-family="Arial,sans-serif" font-size="30">Каталог работает даже без интернета</text>
   <g transform="translate(110 480)">

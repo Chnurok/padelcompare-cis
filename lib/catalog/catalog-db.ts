@@ -124,7 +124,8 @@ function makeImageMark(brand: string, model: string) {
 }
 
 function toCatalogRacket(row: Awaited<ReturnType<typeof fetchRackets>>[number]): CatalogRacket {
-  const offers = [...row.offers]
+  const offers = row.offers
+    .filter((offer) => offer.availability !== "out_of_stock")
     .sort(
     (left, right) => Number(left.priceAmount) - Number(right.priceAmount)
     )
@@ -435,14 +436,17 @@ export async function getBrandSummariesFromDb(): Promise<BrandSummary[]> {
   }
 
   return [...groups.entries()]
-    .map(([name, items]) => ({
-      slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""),
-      name,
-      count: items.length,
-      latestSeason: Math.max(...items.map((item) => item.season)),
-      minPrice: Math.min(...items.map((item) => item.currentPrice)),
-      maxPrice: Math.max(...items.map((item) => item.currentPrice))
-    }))
+    .map(([name, items]) => {
+      const prices = items.map((item) => item.currentPrice).filter((price) => price > 0);
+      return {
+        slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""),
+        name,
+        count: items.length,
+        latestSeason: Math.max(...items.map((item) => item.season)),
+        minPrice: prices.length ? Math.min(...prices) : 0,
+        maxPrice: prices.length ? Math.max(...prices) : 0
+      };
+    })
     .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name));
 }
 

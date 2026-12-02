@@ -1,4 +1,5 @@
 import { babolat2026 } from "./babolat-2026.js";
+import { nox2027 } from "./nox-2027.js";
 
 const coreRackets = [
   {
@@ -653,4 +654,4 @@ const coreRackets = [
   }
 ];
 
-export const rackets = [...coreRackets, ...babolat2026];
+export const rackets = [...coreRackets, ...babolat2026, ...nox2027];

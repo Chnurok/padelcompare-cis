@@ -14,10 +14,11 @@ export default function BrandsScreen() {
   const groups = [...new Set(catalog.map((item) => item.brand))]
     .map((brand) => {
       const rackets = catalog.filter((item) => item.brand === brand);
+      const prices = rackets.map((item) => item.currentPrice).filter((price) => price > 0);
       return {
         brand,
         count: rackets.length,
-        minPrice: Math.min(...rackets.map((item) => item.currentPrice)),
+        minPrice: prices.length ? Math.min(...prices) : 0,
         latest: Math.max(...rackets.map((item) => item.season))
       };
     })
