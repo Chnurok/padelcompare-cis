@@ -20,18 +20,7 @@ try {
     include: {
       brand: true,
       pros: { orderBy: { position: "asc" } },
-      cons: { orderBy: { position: "asc" } },
-      offers: {
-        where: { availability: { not: "out_of_stock" } },
-        include: {
-          merchant: true,
-          priceHistory: {
-            orderBy: { capturedAt: "desc" },
-            take: 6
-          }
-        },
-        orderBy: { priceAmount: "asc" }
-      }
+      cons: { orderBy: { position: "asc" } }
     },
     orderBy: [{ brand: { name: "asc" } }, { model: "asc" }]
   });
@@ -52,29 +41,14 @@ try {
     faceMaterial: row.faceMaterial,
     frameMaterial: row.frameMaterial,
     coreMaterial: row.coreMaterial,
-    currentPrice: Number(row.offers[0]?.priceAmount ?? 0),
+    currentPrice: 0,
     verdict: row.verdict,
     whoItFits: row.whoItFits,
     pros: row.pros.map((item) => item.text),
     cons: row.cons.map((item) => item.text),
     imageUrl: photoById.get(row.slug) ?? null,
     sourceUrl: row.sourceLabel?.startsWith("https://") ? row.sourceLabel : undefined,
-    offers: row.offers.map((offer) => ({
-      merchant: offer.merchant.name,
-      url: offer.productUrl,
-      currency: offer.currency,
-      price: Number(offer.priceAmount),
-      previousPrice: offer.previousPrice ? Number(offer.previousPrice) : null,
-      availability: offer.availability,
-      stockNote: offer.stockNote,
-      lastCheckedAt: offer.lastCheckedAt?.toISOString() ?? null,
-      priceHistory: offer.priceHistory.map((entry) => ({
-        price: Number(entry.priceAmount),
-        currency: entry.currency,
-        availability: entry.availability,
-        capturedAt: entry.capturedAt.toISOString()
-      }))
-    }))
+    offers: []
   }));
 
   await mkdir(dirname(target), { recursive: true });

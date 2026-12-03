@@ -17,4 +17,7 @@ await Promise.all([
 ]);
 
 await writeFile(new URL(".nojekyll", output), "", "utf8");
+if (process.env.GITHUB_SHA) {
+  await writeFile(new URL("release.json", output), JSON.stringify({ revision: process.env.GITHUB_SHA }) + "\n", "utf8");
+}
 console.log("Prepared GitHub Pages artifact in _site");

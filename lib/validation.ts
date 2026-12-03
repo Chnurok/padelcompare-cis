@@ -18,7 +18,7 @@ export const eventSchema = z.object({
   source: z.string().trim().max(120).optional(),
   intent: z.string().trim().max(120).optional(),
   compareIds: z.array(z.string().trim().max(120)).max(4).optional().default([]),
-  meta: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])).optional().default({})
+  meta: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])).optional().default({})
 });
 
 export const catalogQuerySchema = z.object({

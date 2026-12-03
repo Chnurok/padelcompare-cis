@@ -32,9 +32,8 @@ export async function GET(request: Request) {
     priceMax: parsed.data.price_max
   });
 
-  return NextResponse.json({
-    rackets,
-    total: rackets.length,
-    source: "prisma-db"
-  });
+  return NextResponse.json(
+    { rackets, total: rackets.length, source: "prisma-db" },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }

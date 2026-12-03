@@ -21,11 +21,6 @@ function slugify(input: string) {
   return input.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-export async function generateStaticParams() {
-  const merchants = await getMerchantSummariesFromDb(32);
-  return merchants.map((merchant) => ({ slug: merchant.slug }));
-}
-
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const merchants = await getMerchantSummariesFromDb(32);

@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import { normalizeOfferUrl } from "@/lib/catalog/links";
 import { getRacketImageUrl } from "@/lib/catalog/racket-media";
 import { buildAffiliateLink } from "@/lib/commerce/affiliate";
+import { getOfferStatus } from "@/mobile/src/utils/offer-policy";
 import {
   getPresetRecommendations,
   getSimilarityScore,
@@ -124,8 +125,9 @@ function makeImageMark(brand: string, model: string) {
 }
 
 function toCatalogRacket(row: Awaited<ReturnType<typeof fetchRackets>>[number]): CatalogRacket {
+  const now = Date.now();
   const offers = row.offers
-    .filter((offer) => offer.availability !== "out_of_stock")
+    .filter((offer) => getOfferStatus(offer, now) === "live")
     .sort(
     (left, right) => Number(left.priceAmount) - Number(right.priceAmount)
     )

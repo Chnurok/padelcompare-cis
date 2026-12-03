@@ -5,6 +5,9 @@ import "./globals.css";
 
 const siteUrl = getSiteUrl();
 
+// Retail data is refreshed independently of the web build and can expire between requests.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {

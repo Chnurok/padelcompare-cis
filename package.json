@@ -8,13 +8,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test tests/**/*.test.ts",
+    "test:e2e": "node scripts/prepare-pages.mjs && playwright test",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "mobile:catalog": "node scripts/export-mobile-catalog.mjs",
     "offers:feed": "tsx scripts/import-offer-feed.ts",
+    "offers:audit": "tsx scripts/audit-offers.ts",
     "mobile:install": "npm --prefix mobile install",
     "mobile:lint": "npm --prefix mobile run lint",
     "mobile:typecheck": "npm --prefix mobile run typecheck",
@@ -26,13 +28,14 @@
   },
   "dependencies": {
     "@prisma/client": "^5.16.2",
-    "next": "^16.2.12",
+    "next": "^16.5.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^16.2.12",
+    "@next/eslint-plugin-next": "^16.5.0",
+    "@playwright/test": "1.65.2",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
@@ -40,8 +43,8 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "prisma": "^5.16.2",
     "tsx": "^4.19.2",
-    "typescript-eslint": "^8.64.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.64.0"
   },
   "engines": {
     "node": ">=20.9.0"

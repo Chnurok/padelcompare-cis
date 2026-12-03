@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@prisma/client";
 import { z } from "zod";
+import { isFreshOfferCheck } from "@/mobile/src/utils/offer-policy";
 
 const feedSchema = z.object({
   merchant: z.string().trim().min(2).max(100),
@@ -36,8 +37,7 @@ export async function importOfferFeed(db: PrismaClient, raw: unknown, apply = fa
   const feed = feedSchema.parse(raw);
   const checkedAt = new Date(feed.checkedAt);
   const importedAt = new Date();
-  const age = importedAt.getTime() - checkedAt.getTime();
-  if (age < -5 * 60_000 || age > 48 * 60 * 60_000) {
+  if (!isFreshOfferCheck(checkedAt, importedAt.getTime())) {
     throw new Error("The feed must have been checked within the last 48 hours.");
   }
   const sourceLabel = `Offer feed: ${feed.merchant}`;

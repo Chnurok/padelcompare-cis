@@ -77,9 +77,18 @@ retailer. Send explicit `out_of_stock` rows to withdraw offers. A missing row le
 offer in place. Include `previousPrice` only when the merchant actually reports it.
 
 For a daily run, point the import command at the retailer's latest normalized file and monitor
-the exit code and the created, updated, and skipped counts. The last successful check is
-recorded with the offer. Rebuild and redeploy the Next.js site after updating the production
-database so pre-rendered pages reflect the new prices. GitHub Pages serves the static specs catalog.
+the exit code and the created, updated, and skipped counts. Run the read-only audit after import:
+
+```bash
+npm run offers:audit -- --strict
+```
+
+The report shows each store's latest check and counts of live, stale, unavailable, and unsupported-currency
+offers. Strict mode exits unsuccessfully when no store is configured or a store needs attention.
+On new requests, the full web app hides offers checked 48 hours ago or earlier. Android expires
+offers while the app is open and when it returns to the foreground. Successful imports are visible
+on the full web app on the next request. GitHub Pages and the bundled Android catalog contain
+specifications only. Android loads current offers from the HTTPS API when configured and refreshed.
 
 ## Native Android and iOS app
 
@@ -108,13 +117,13 @@ One-time Expo/Google authorization and release commands are documented in
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 24 LTS for web and mobile release checks
 - npm 10 or newer
 
 ## Run from a clone or downloaded ZIP
 
 ```bash
-npm install
+npm ci
 npm run db:generate
 cp .env.example .env
 npm run dev
@@ -123,26 +132,39 @@ npm run dev
 On PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
 Then open <http://localhost:3000>. The repository includes `prisma/dev.db` with the release catalog, so seeding is not required for the first launch.
 
-Before exposing the app publicly, replace `ADMIN_PASSWORD` in `.env` with a long random value. The `/admin/*` pages and `/api/admin/*` routes fail closed when admin credentials are absent. Set `ANALYTICS_ENABLED=true` only when analytics persistence is intentionally enabled.
+To use the admin, set `ADMIN_PASSWORD` in `.env` to a long random value and serve the site over HTTPS.
+The `/admin/*` pages and `/api/admin/*` routes fail closed when admin credentials are absent.
+Set `ANALYTICS_ENABLED=true` only when analytics persistence is intentionally enabled.
 
 ## Release checks
 
 ```bash
+npm ci
+npm run db:generate
 npm run lint
 npm run typecheck
 npm test
 npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
 
-To verify the production server locally after a successful build:
+Copy `.env.example` to `.env` before building locally. The Playwright suite starts the production
+server and a Pages preview on loopback ports 3210 and 3211. It uses the bundled database, disables
+analytics persistence, and uses test-only admin credentials. Failed runs can leave traces in
+`.artifacts/playwright/`.
 
-```bash
-npm start
-```
+On GitHub, the release workflow checks the web build, exercises both sites in desktop and mobile
+Chrome, and checks the Android bundle in a separate job. The Actions deployment job runs when
+both jobs pass and compares the published Pages files with the tested commit. Set **Settings →
+Pages → Source** to **GitHub Actions** to make this workflow the only Pages publication path.
 
 ## Database reset
 
-The checked-in SQLite snapshot contains the release catalog. To recreate it from `data/rackets.js` and remove local leads, import history, and analytics events:
+The checked-in SQLite snapshot contains the release catalog. Use the commands below to recreate
+the local development snapshot from `data/rackets.js`. The seed clears the target database's
+catalog, offers, leads, import history, and analytics. Use a separate production database and
+back it up before maintenance.
 
 ```bash
 npm run db:push
